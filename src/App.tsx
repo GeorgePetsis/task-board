@@ -32,6 +32,8 @@ function App() {
     );
   }
 
+  const remainingCount = tasks.filter((t) => !t.done).length;
+
   const listItems = tasks.map((t) => (
     <li key={t.id} style={{ textDecoration: t.done ? "line-through" : "none" }}>
       <input
@@ -52,6 +54,7 @@ function App() {
         <button>Add</button>
       </form>
       <ul>{listItems}</ul>
+      <p>{remainingCount} has left</p>
     </>
   );
 }
