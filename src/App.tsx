@@ -7,12 +7,14 @@ function App() {
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (text.trim() === "") return;
+
     const task: Task = {
       id: crypto.randomUUID(),
       text,
       done: false,
     };
-    setText(" ");
+    setText("");
     setTasks([...tasks, task]);
   }
 
