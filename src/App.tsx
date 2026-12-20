@@ -22,7 +22,27 @@ function App() {
     setText(e.target.value);
   }
 
-  const listItems = tasks.map((t) => <li key={t.id}>{t.text}</li>);
+  function handleDelete(id: string) {
+    setTasks((prev) => prev.filter((t) => t.id !== id));
+  }
+
+  function handleToggle(id: string) {
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
+    );
+  }
+
+  const listItems = tasks.map((t) => (
+    <li key={t.id} style={{ textDecoration: t.done ? "line-through" : "none" }}>
+      <input
+        type="checkbox"
+        onChange={() => handleToggle(t.id)}
+        checked={t.done}
+      />
+      {t.text}
+      <button onClick={() => handleDelete(t.id)}>Delete</button>
+    </li>
+  ));
   return (
     <>
       <form onSubmit={handleSubmit}>
