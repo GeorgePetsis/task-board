@@ -1,15 +1,28 @@
 import { useState } from "react";
 import type { Task } from "./types";
 
-const initialTasks: Task[] = [
-  { id: 1, text: "Studying", done: false },
-  { id: 2, text: "Chore", done: false },
-];
 function App() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [text, setText] = useState<string>("");
   const listItems = tasks.map((t) => <li key={t.id}>{t.text}</li>);
 
-  return <ul>{listItems}</ul>;
+  function handleTextChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setText(e.target.value);
+  }
+
+  return (
+    <>
+      <form>
+        <label>
+          Task: <input value={text} onChange={handleTextChange} />
+        </label>
+
+        <br />
+        <button>Add</button>
+      </form>
+      <ul>{listItems}</ul>
+    </>
+  );
 }
 
 export default App;
