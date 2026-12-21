@@ -57,7 +57,9 @@ function App() {
       {tasks.length === 0 ? (
         <p>No tasks yet</p>
       ) : (
-        <p>{remainingCount} tasks has left</p>
+        <span>
+          {remainingCount} {remainingCount === 1 ? "task" : "tasks"} left
+        </span>
       )}
     </>
   );
