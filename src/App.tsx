@@ -64,26 +64,27 @@ function App() {
         </label>
         <button>Add</button>
       </form>
-      <div>
+      <div role="group" aria-label="Filter by status">
         {Filters.map((f) => (
           <button
             key={f}
             onClick={() => handleFilter(f)}
             style={{ backgroundColor: f === filter ? "#f44336" : "#2196f3" }}
+            aria-pressed={f === filter}
           >
             {f}
           </button>
         ))}
-
-        <ul>{listItems}</ul>
-        {tasks.length === 0 ? (
-          <p>No tasks yet</p>
-        ) : (
-          <span>
-            {remainingCount} {remainingCount === 1 ? "task" : "tasks"} left
-          </span>
-        )}
       </div>
+
+      <ul>{listItems}</ul>
+      {tasks.length === 0 ? (
+        <p>No tasks yet</p>
+      ) : (
+        <span>
+          {remainingCount} {remainingCount === 1 ? "task" : "tasks"} left
+        </span>
+      )}
     </>
   );
 }
