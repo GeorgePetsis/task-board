@@ -6,6 +6,12 @@ function App() {
   const [text, setText] = useState<string>("");
   const [filter, setFilter] = useState<Filter>("All");
 
+  const visibleTasks = tasks.filter((t) => {
+    if (filter === "Active") return !t.done;
+    if (filter === "Completed") return t.done;
+    return true;
+  });
+
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (text.trim() === "") return;
@@ -32,10 +38,13 @@ function App() {
       prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
     );
   }
+  function handleFilter(f: Filter) {
+    setFilter(f);
+  }
 
   const remainingCount = tasks.filter((t) => !t.done).length;
 
-  const listItems = tasks.map((t) => (
+  const listItems = visibleTasks.map((t) => (
     <li key={t.id} style={{ textDecoration: t.done ? "line-through" : "none" }}>
       <input
         type="checkbox"
@@ -57,7 +66,13 @@ function App() {
       </form>
       <div>
         {Filters.map((f) => (
-          <button key={f}>{f}</button>
+          <button
+            key={f}
+            onClick={() => handleFilter(f)}
+            style={{ backgroundColor: f === filter ? "#f44336" : "#2196f3" }}
+          >
+            {f}
+          </button>
         ))}
 
         <ul>{listItems}</ul>
