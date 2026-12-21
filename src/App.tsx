@@ -54,7 +54,11 @@ function App() {
         <button>Add</button>
       </form>
       <ul>{listItems}</ul>
-      <p>{remainingCount} has left</p>
+      {tasks.length === 0 ? (
+        <p>No tasks yet</p>
+      ) : (
+        <p>{remainingCount} tasks has left</p>
+      )}
     </>
   );
 }
