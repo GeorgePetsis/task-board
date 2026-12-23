@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Filters, type Filter, type Task } from "./types";
+import TaskItem from "./components/TaskItem";
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -45,15 +46,12 @@ function App() {
   const remainingCount = tasks.filter((t) => !t.done).length;
 
   const listItems = visibleTasks.map((t) => (
-    <li key={t.id} style={{ textDecoration: t.done ? "line-through" : "none" }}>
-      <input
-        type="checkbox"
-        onChange={() => handleToggle(t.id)}
-        checked={t.done}
-      />
-      {t.text}
-      <button onClick={() => handleDelete(t.id)}>Delete</button>
-    </li>
+    <TaskItem
+      key={t.id}
+      task={t}
+      onToggle={handleToggle}
+      onDelete={handleDelete}
+    />
   ));
 
   return (
